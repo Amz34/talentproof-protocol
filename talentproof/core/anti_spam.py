@@ -40,7 +40,8 @@ def evaluate_submission_authenticity(text: str, github_url: str = "") -> Authent
     for p in CLICHE_PHRASES:
         if re.search(p, clean_text):
             matched_cliches += 1
-            flags.append(f"Generic template pattern detected: '{p.replace(r'\\b', '')}'")
+            clean_pat = p.replace(r"\b", "")
+            flags.append(f"Generic template pattern detected: '{clean_pat}'")
 
     if matched_cliches >= 2:
         score -= 0.35 * matched_cliches
